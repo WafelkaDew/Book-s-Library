@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Вход для админа</title>
+    <style>
+        body { font-family: sans-serif; max-width: 400px; margin: 4rem auto; padding: 0 1rem; }
+        .form-group { margin-bottom: 1rem; }
+        input { width: 100%; padding: 0.5rem; box-sizing: border-box; }
+        button { padding: 0.5rem 1rem; }
+        .error { color: red; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+    <a href="/">← На главную</a>
+    <h1>Вход для админа</h1>
+    <% if (error) { %><div class="error"><%= error %></div><% } %>
+    <form action="/login" method="POST">
+        <div class="form-group">
+            <label>Логин:</label>
+            <input type="text" name="login" required>
+        </div>
+        <div class="form-group">
+            <label>Пароль:</label>
+            <input type="password" name="password" required>
+        </div>
+        <button type="submit">Войти</button>
+    </form>
+    <p style="font-size: 0.85rem; color: #888; margin-top: 2rem;">
+        Подсказка для проверки: логин <b>admin</b>, пароль <b>12345</b>.
+        (В реальном проекте — хэширование пароля и регистрация.)
+    </p>
+</body>
+</html>

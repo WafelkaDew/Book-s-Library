@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= author.name %></title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        .book-card { border: 1px solid #ccc; padding: 1rem; margin-bottom: 1rem; border-radius: 8px; }
+        .book-title { font-size: 1.1rem; font-weight: bold; color: #333; text-decoration: none; }
+        .rating { color: #e67e22; font-weight: bold; }
+        .nav { margin-bottom: 1rem; }
+        .nav a { margin-right: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/">← Назад к каталогу</a>
+        <% if (isAdmin) { %>
+            <a href="/admin">Админ-панель</a>
+            <a href="/logout">Выйти</a>
+        <% } else { %>
+            <a href="/login">Вход для админа</a>
+        <% } %>
+    </div>
+
+    <h1>Автор: <%= author.name %></h1>
+    <p>Всего книг в каталоге: <%= books.length %></p>
+    <hr>
+
+    <% if (books.length === 0) { %>
+        <p>У этого автора пока нет книг в каталоге.</p>
+    <% } else { %>
+        <% books.forEach(book => { %>
+            <div class="book-card">
+                <a href="/book/<%= book.id %>" class="book-title"><%= book.title %></a>
+                <p>Год: <%= book.year || '—' %></p>
+                <p>Жанры: <%= book.genres || 'Не указаны' %></p>
+                <p>Рейтинг: <span class="rating"><%= book.avg_rating %> / 10</span></p>
+            </div>
+        <% }) %>
+    <% } %>
+</body>
+</html>

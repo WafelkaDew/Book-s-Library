@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= book.title %></title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        .rating-form { margin-top: 2rem; padding: 1rem; background: #f4f4f4; border-radius: 8px; }
+        .nav { margin-bottom: 1rem; }
+        .nav a { margin-right: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/">← Назад к каталогу</a>
+        <% if (isAdmin) { %>
+            <a href="/admin">Админ-панель</a>
+            <a href="/logout">Выйти</a>
+        <% } else { %>
+            <a href="/login">Вход для админа</a>
+        <% } %>
+    </div>
+    <h1><%= book.title %></h1>
+    <p><strong>Автор:</strong> 
+        <% if (authors.length === 0) { %>
+            Не указан
+        <% } else { %>
+            <% authors.forEach((a, i) => { %>
+                <a href="/author/<%= a.id %>"><%= a.name %></a><%= i < authors.length - 1 ? ', ' : '' %>
+            <% }) %>
+        <% } %>
+    </p>
+    <p><strong>Жанры:</strong> <%= genres %></p>
+    <p><strong>Год:</strong> <%= book.year || '—' %></p>
+    <p><strong>Описание:</strong> <%= book.description || '—' %></p>
+    <p><strong>Средний рейтинг:</strong> <%= book.average_rating %> / 10</p>
+
+    <div class="rating-form">
+        <h3>Поставить оценку</h3>
+        <p style="font-size: 0.9rem; color: #666;">Оценка доступна всем посетителям и идёт в общий рейтинг.</p>
+        <form action="/rate/<%= book.id %>" method="POST">
+            <label>Оценка (1-10): </label>
+            <input type="number" name="score" min="1" max="10" required>
+            <button type="submit">Отправить</button>
+        </form>
+    </div>
+</body>
+</html>
